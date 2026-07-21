@@ -1,0 +1,5 @@
+function gerarPedido({ servico, local, detalhes, prazo }) {
+  return `Olá! Gostaria de solicitar um orçamento para ${servico || "um serviço"}.${local ? ` O atendimento seria em ${local}.` : ""}${detalhes ? ` Detalhes: ${detalhes}.` : ""} Tenho preferência por atendimento ${prazo || "sem urgência"}.\n\nPor favor, informe separadamente mão de obra, materiais/equipamentos, condições de pagamento, prazo de validade do orçamento e datas previstas de início e término. Obrigado(a)!`;
+}
+if (typeof document !== "undefined") { const form=document.querySelector("#form"), mensagem=document.querySelector("#mensagem"), botao=document.querySelector("#copiar"); const render=()=>{ mensagem.textContent=gerarPedido(Object.fromEntries(new FormData(form))); }; form.addEventListener("input",render); botao.addEventListener("click",async()=>{ await navigator.clipboard.writeText(mensagem.textContent); botao.textContent="Copiado!"; setTimeout(()=>{botao.textContent="Copiar mensagem";},1500); }); render(); }
+if (typeof module !== "undefined" && module.exports) module.exports={gerarPedido};
